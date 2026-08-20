@@ -1,0 +1,36 @@
+﻿<Window
+	x:Class="WebView2CompositionControlBlurIssueWorkaround.MainWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:controls="clr-namespace:WebView2CompositionControlBlurIssueWorkaround.Controls"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:local="clr-namespace:WebView2CompositionControlBlurIssueWorkaround"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	Title="MainWindow"
+	Width="800"
+	Height="450"
+	mc:Ignorable="d">
+
+	<Grid Margin="3.14159">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="1*" />
+			<RowDefinition Height="1*" />
+		</Grid.RowDefinitions>
+
+		<controls:LayoutRoundingDecorator Grid.Row="0">
+			<controls:WebView2CompositionControlEx
+				InnerImageStretch="Uniform"
+				RenderOptions.BitmapScalingMode="NearestNeighbor"
+				Source="https://products.aspose.app/cells/zh/editor" />
+		</controls:LayoutRoundingDecorator>
+
+		<!--  Without LayoutRoundingDecorator or InnerImageStretch="Uniform", it will be very blur at curtain size  -->
+		<Border Grid.Row="1">
+			<controls:WebView2CompositionControlEx
+				InnerImageStretch="Uniform"
+				RenderOptions.BitmapScalingMode="NearestNeighbor"
+				Source="https://products.aspose.app/cells/zh/editor" />
+		</Border>
+	</Grid>
+
+</Window>
