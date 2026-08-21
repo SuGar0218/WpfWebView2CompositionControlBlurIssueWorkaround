@@ -40,6 +40,20 @@ internal class WebView2CompositionControlEx : WebView2CompositionControl
         if (PART_image is not null)
         {
             PART_image.Stretch = InnerImageStretch;
+            SizeChanged += OnSizeChanged;
         }
+    }
+
+    /// <remarks>
+    /// WebView2CompositionControl sets its image source like this:
+    /// <code>
+    /// _d3dImage.UpdateSize((int)(base.ActualWidth * _dpiScale), (int)(base.ActualHeight * _dpiScale));
+    /// </code>
+    /// </remarks>
+    private void OnSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        double dpiScale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+        PART_image!.Width = (int)(e.NewSize.Width * dpiScale) + 0.5;
+        PART_image!.Height = (int)(e.NewSize.Height * dpiScale) + 0.5;
     }
 }

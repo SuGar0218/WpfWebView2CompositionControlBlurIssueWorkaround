@@ -54,10 +54,10 @@ public class LayoutRoundingDecorator : Decorator
         Point bottomRightRoot = localToRoot.Transform(bottomRightLocal);
         Point topLeftDevice = toDevice.Transform(topLeftRoot);
         Point bottomRightDevice = toDevice.Transform(bottomRightRoot);
-        double snappedLeft = Math.Round(topLeftDevice.X * 2.0, MidpointRounding.AwayFromZero) / 2.0;
-        double snappedTop = Math.Round(topLeftDevice.Y * 2.0, MidpointRounding.AwayFromZero) / 2.0;
-        double snappedRight = Math.Round(bottomRightDevice.X * 2.0, MidpointRounding.AwayFromZero) / 2.0;
-        double snappedBottom = Math.Round(bottomRightDevice.Y * 2.0, MidpointRounding.AwayFromZero) / 2.0;
+        double snappedLeft = Math.Round(topLeftDevice.X, MidpointRounding.AwayFromZero);
+        double snappedTop = Math.Round(topLeftDevice.Y, MidpointRounding.AwayFromZero);
+        double snappedRight = Math.Round(bottomRightDevice.X, MidpointRounding.AwayFromZero);
+        double snappedBottom = Math.Round(bottomRightDevice.Y, MidpointRounding.AwayFromZero);
         Point snappedTopLeftDevice = new Point(snappedLeft, snappedTop);
         Point snappedBottomRightDevice = new Point(snappedRight, snappedBottom);
         Point snappedTopLeftRoot = fromDevice.Transform(snappedTopLeftDevice);
