@@ -44,11 +44,16 @@ internal class WebView2CompositionControlEx : WebView2CompositionControl
         }
     }
 
+    /// <summary>
+    /// Fit the size of PART_image to captured images from underlying browser processes.
+    /// </summary>
     /// <remarks>
     /// WebView2CompositionControl sets its image source like this:
     /// <code>
     /// _d3dImage.UpdateSize((int)(base.ActualWidth * _dpiScale), (int)(base.ActualHeight * _dpiScale));
     /// </code>
+    /// which rounds numbers like 99.999...8 to 99 instead of 100.
+    /// There is also a ScaleTransform with the scale of 1/dpiScale set to RenderTransform of PART_image.
     /// </remarks>
     private void OnSizeChanged(object sender, SizeChangedEventArgs e)
     {
