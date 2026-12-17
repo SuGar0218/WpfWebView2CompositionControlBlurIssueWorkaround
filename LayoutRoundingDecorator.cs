@@ -2,7 +2,7 @@
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace WebView2CompositionControlBlurIssueWorkaround.Controls;
+namespace WebView2CompositionControlBlurIssueWorkaround;
 
 public class LayoutRoundingDecorator : Decorator
 {
@@ -21,7 +21,7 @@ public class LayoutRoundingDecorator : Decorator
             return finalSize;
 
         Child.Measure(finalSize);
-        Rect originalRect = new Rect(0, 0, finalSize.Width, finalSize.Height);
+        Rect originalRect = new(0, 0, finalSize.Width, finalSize.Height);
         Rect snappedRect = Fix(originalRect);
         Child.Arrange(snappedRect);
         return snappedRect.Size;
@@ -49,23 +49,15 @@ public class LayoutRoundingDecorator : Decorator
         Matrix toDevice = source.CompositionTarget.TransformToDevice;
         Matrix fromDevice = source.CompositionTarget.TransformFromDevice;
         Point topLeftLocal = rect.TopLeft;
-        Point bottomRightLocal = rect.BottomRight;
         Point topLeftRoot = localToRoot.Transform(topLeftLocal);
-        Point bottomRightRoot = localToRoot.Transform(bottomRightLocal);
         Point topLeftDevice = toDevice.Transform(topLeftRoot);
-        Point bottomRightDevice = toDevice.Transform(bottomRightRoot);
-        double snappedLeft = Math.Round(topLeftDevice.X, MidpointRounding.AwayFromZero);
-        double snappedTop = Math.Round(topLeftDevice.Y, MidpointRounding.AwayFromZero);
-        double snappedRight = Math.Round(bottomRightDevice.X, MidpointRounding.AwayFromZero);
-        double snappedBottom = Math.Round(bottomRightDevice.Y, MidpointRounding.AwayFromZero);
-        Point snappedTopLeftDevice = new Point(snappedLeft, snappedTop);
-        Point snappedBottomRightDevice = new Point(snappedRight, snappedBottom);
+        int snappedLeft = (int)(topLeftDevice.X + 0.5);
+        int snappedTop = (int)(topLeftDevice.Y + 0.5);
+        int snappedWidth = (int)(rect.Width * toDevice.M11 + 0.5);
+        int snappedHeight = (int)(rect.Height * toDevice.M22 + 0.5);
+        Point snappedTopLeftDevice = new(snappedLeft, snappedTop);
         Point snappedTopLeftRoot = fromDevice.Transform(snappedTopLeftDevice);
-        Point snappedBottomRightRoot = fromDevice.Transform(snappedBottomRightDevice);
         Point snappedTopLeftLocal = rootToLocal.Transform(snappedTopLeftRoot);
-        Point snappedBottomRightLocal = rootToLocal.Transform(snappedBottomRightRoot);
-        double snappedWidth = Math.Max(0, snappedBottomRightLocal.X - snappedTopLeftLocal.X);
-        double snappedHeight = Math.Max(0, snappedBottomRightLocal.Y - snappedTopLeftLocal.Y);
-        return new Rect(snappedTopLeftLocal, new Size(snappedWidth, snappedHeight));
+        return new Rect(snappedTopLeftLocal, new Size(snappedWidth * fromDevice.M11, snappedHeight * fromDevice.M22));
     }
 }

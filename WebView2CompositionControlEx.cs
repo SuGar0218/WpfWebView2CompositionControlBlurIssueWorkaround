@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace WebView2CompositionControlBlurIssueWorkaround.Controls;
+namespace WebView2CompositionControlBlurIssueWorkaround;
 
 internal class WebView2CompositionControlEx : WebView2CompositionControl
 {
